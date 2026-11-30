@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Voice Assistant | ChatGPT-Style Workspace</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <span class="brand-dot"></span>
+                <span>Voice Studio</span>
+            </div>
+
+            <button id="newChatBtn" class="new-chat-btn" type="button">+ New Session</button>
+
+            <div class="sidebar-section">
+                <label for="voiceSelect" class="voice-label">Assistant Mode</label>
+                <select id="voiceSelect">
+                    <option value="default">Standard Assistant</option>
+                    <option value="concise">Concise &amp; Direct</option>
+                </select>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="arch-note">
+                    <strong>Architecture</strong>
+                    <span>Flask • Gemini • STT / TTS</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-workspace">
+            <header class="topbar">
+                <div class="topbar-title">
+                    <h1>AI Voice Assistant</h1>
+                    <span class="badge">Full-Screen Chat</span>
+                </div>
+                <div id="statusText" class="status">Ready.</div>
+            </header>
+
+            <section id="chatBox" class="chat-box" aria-live="polite">
+                <div class="msg system">Start a conversation by typing below or clicking Record.</div>
+            </section>
+
+            <footer class="composer-area">
+                <div class="audio-bar">
+                    <audio id="audioPlayer" controls></audio>
+                </div>
+
+                <div class="input-row">
+                    <input
+                        type="text"
+                        id="messageInput"
+                        placeholder="Message AI Voice Assistant..."
+                        autocomplete="off"
+                    />
+                    <button id="sendBtn" class="btn-primary" type="button">Send</button>
+                    <button id="recordBtn" class="btn-record" type="button">🎙️ Record</button>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

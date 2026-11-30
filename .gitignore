@@ -1,0 +1,6 @@
+.env
+__pycache__/
+*.pyc
+my_env/
+output_temp.wav
+temp_input.wav
